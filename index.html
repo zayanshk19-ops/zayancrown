@@ -1875,6 +1875,8 @@ window.addEventListener('resize',fitOp);window.addEventListener('load',function(
 var rackSig='',rackLast=0,rackPause=0;
 function rackList(){
   var l=(state.products||[]).filter(function(p){return !p.soldOut&&imgsOf(p).length});
+  var ch=l.filter(function(p){return p.rack});
+  if(ch.length)return ch.slice(0,14);
   l.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)});
   return l.slice(0,14);
 }
@@ -2680,6 +2682,7 @@ function openProduct(id){
   '<div class="row"><label for="pbadge">Label on photo<select id="pbadge">'+['','New','Best seller','Limited','Hot'].map(function(x){return '<option value="'+x+'"'+((p.badge||'')===x?' selected':'')+'>'+(x||'None')+'</option>'}).join('')+'</select></label><label style="display:flex;gap:8px;align-items:center;grid-template-columns:none"><input id="ppin" type="checkbox" style="width:auto"'+(p.pinned?' checked':'')+'> Show first</label></div>'+
   '<div class="row"><label for="psale">Sale offer on photo<select id="psale">'+[['','No sale'],['1111','11.11 Sale'],['1212','12.12 Sale']].map(function(x){return '<option value="'+x[0]+'"'+((p.sale||'')===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label></div>'+
   '<label style="display:flex;gap:8px;align-items:center;grid-template-columns:none"><input id="ptr" type="checkbox" style="width:auto"'+(p.trend?' checked':'')+'> Show in &ldquo;Trending Now&rdquo; on the home page</label>'+
+  '<label style="display:flex;gap:8px;align-items:center;grid-template-columns:none"><input id="prk" type="checkbox" style="width:auto"'+(p.rack?' checked':'')+'> Show on the hanging rack (under the banner)</label>'+
   '<label for="popts">Options for customers (optional). One per line, like  Size: 20cm, 24cm, 28cm<textarea id="popts" rows="2" placeholder="Size: 20cm, 24cm\nColour: Black, Red">'+esc(p.options||'')+'</textarea></label>'+
   '<div class="row"><label for="pbw">Buy together with (optional)<select id="pbw"><option value="">None</option>'+(state.products||[]).filter(function(x){return x.id!==p.id}).map(function(x){return '<option value="'+esc(x.id)+'"'+(p.bundleWith===x.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select></label><label for="pbp">Bundle discount %<input id="pbp" inputmode="numeric" maxlength="2" value="'+esc(p.bundlePct||'')+'" placeholder="e.g. 10"></label></div>'+
   '<label for="pstock">Stock count (optional - leave empty if unlimited)<input id="pstock" inputmode="numeric" value="'+esc(p.stock==null?'':p.stock)+'" placeholder="e.g. 12"></label>'+
@@ -2699,7 +2702,7 @@ function saveProduct(){
   var old=num($('#pold').value),h=num($('#ph').value),w=num($('#pw').value);
   var p={id:editing.id||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),name:name,category:$('#pcat').value.trim(),
     price:price,oldPrice:old>0?old:0,height:h>0?h:0,heightUnit:$('#phu').value,weight:w>0?w:0,weightUnit:$('#pwu').value,
-    desc:$('#pdesc').value.trim(),imgs:editing.imgs,soldOut:$('#pso').checked,reviews:((editing.id&&prod(editing.id))||{}).reviews||[],options:($('#popts').value||'').trim(),badge:$('#pbadge').value,sale:($('#psale')||{value:''}).value,pinned:$('#ppin').checked,trend:($('#ptr')||{checked:false}).checked,video:editing.video||'',group:($('#pgroup').value||'').trim(),glabel:($('#pglabel').value||'').trim(),bundleWith:($('#pbw')||{value:''}).value,bundlePct:Math.min(90,Math.max(0,parseInt(($('#pbp')||{value:''}).value,10)||0))};
+    desc:$('#pdesc').value.trim(),imgs:editing.imgs,soldOut:$('#pso').checked,reviews:((editing.id&&prod(editing.id))||{}).reviews||[],options:($('#popts').value||'').trim(),badge:$('#pbadge').value,sale:($('#psale')||{value:''}).value,pinned:$('#ppin').checked,trend:($('#ptr')||{checked:false}).checked,rack:($('#prk')||{checked:false}).checked,video:editing.video||'',group:($('#pgroup').value||'').trim(),glabel:($('#pglabel').value||'').trim(),bundleWith:($('#pbw')||{value:''}).value,bundlePct:Math.min(90,Math.max(0,parseInt(($('#pbp')||{value:''}).value,10)||0))};
   var stv=($('#pstock').value||'').trim();p.stock=stv===''?'':Math.max(0,parseInt(stv,10)||0);if(p.stock!==''&&p.stock<=0)p.soldOut=true;
   var i=state.products.findIndex(function(x){return x.id===p.id});
   if(i>=0)state.products[i]=p;else state.products.unshift(p);
