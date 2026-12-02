@@ -1877,7 +1877,7 @@ function rackList(){
   return l.slice(0,14);
 }
 function rackItems(l,lg){
-  return l.map(function(p,i){return '<div class="ri" data-act="rackopen" data-i="'+i+'"><span class="rhk" aria-hidden="true"></span><div class="rp"><img src="'+esc(imgsOf(p)[0])+'" alt="'+esc(p.name)+'" loading="'+(i<4?'eager':'lazy')+'" draggable="false">'+(lg?saleBurst(p):'')+'</div></div>'}).join('');
+  return l.map(function(p,i){return '<div class="ri" data-act="'+(lg?'rackpick':'rackopen')+'" data-i="'+i+'" data-id="'+esc(p.id)+'"><span class="rhk" aria-hidden="true"></span><div class="rp"><img src="'+esc(imgsOf(p)[0])+'" alt="'+esc(p.name)+'" loading="'+(i<4?'eager':'lazy')+'" draggable="false">'+(lg?saleBurst(p):'')+'</div></div>'}).join('');
 }
 var RTICK='<div class="rtick" aria-hidden="true"><div><span>NEW ARRIVALS</span><span>BEST PRICES</span><span>CASH ON DELIVERY</span><span>ALL OVER PAKISTAN</span><span>NEW ARRIVALS</span><span>BEST PRICES</span><span>CASH ON DELIVERY</span><span>ALL OVER PAKISTAN</span></div></div>';
 function rackFocus(track,cb){
@@ -2948,6 +2948,7 @@ document.addEventListener('click',function(e){
   else if(a==='tkgo'){var tr=document.getElementById('tkres');if(tr)tr.innerHTML=trackResult((document.getElementById('tkn')||{}).value)}
   else if(a==='tkpick'){var ti=document.getElementById('tkn');if(ti)ti.value=b.dataset.n;var tr2=document.getElementById('tkres');if(tr2)tr2.innerHTML=trackResult(b.dataset.n)}
   else if(a==='rackopen'){rackLast=+b.dataset.i||0;goNav(function(){openRack()})}
+  else if(a==='rackpick'){var rk2=document.getElementById('rkt'),ri=+b.dataset.i||0,rid=b.dataset.id;if(rk2&&rk2._i!==ri)rk2.goTo(ri,true);else goNav(function(){openDetail(rid)})}
   else if(a==='rackmv'){var rt=document.getElementById('rkt');if(rt)rt.goTo((rt._i||0)+(+b.dataset.d),true)}
   else if(a==='mmini'){var gm=document.getElementById('gm');if(gm){menuMini=!gm.classList.contains('mini');gm.classList.toggle('mini',menuMini);var pnl=gm.parentNode;if(pnl)pnl.classList.toggle('mini',menuMini)}}
   else if(a==='msub'){var gg=document.getElementById('ggc');if(gg){if(menuMini){var gm2=document.getElementById('gm');gm2.classList.remove('mini');gm2.parentNode.classList.remove('mini');menuMini=false;gg.classList.add('open')}else gg.classList.toggle('open')}}
