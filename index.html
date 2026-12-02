@@ -1283,6 +1283,8 @@ html[data-theme=dark] .rcap{color:#f3eaff}html[data-theme=dark] .rkar{background
 .glogo .crown{width:30px!important;height:30px!important}
 .ovl .rackst.rack-lg,.ovl .rkinfo{flex:none}
 .ovl .rack-lg{min-height:330px}
+.glogo.has{width:58px!important;height:58px!important;background:none!important;border:0!important;box-shadow:none!important}
+.glogo .gimg{width:100%;height:100%;object-fit:contain;border-radius:14px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 </style>
 <link rel="preload" as="image" href="logo.png">
 <script>window.__zcCrown='<svg class="crown" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 37 3 14l13 10L24 7l8 17 13-10-2 23z"/><rect x="5" y="40" width="38" height="5" rx="1.5"/></svg>';</script>
@@ -2486,7 +2488,7 @@ function openMenu(){
   var CH='<em class="gch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></em>';
   var note=(st.offerText||'Special offer upto 44% discount');
   modal('<div class="gm'+(menuMini?' mini':'')+'" id="gm">'+
-    '<div class="gh"><span class="glogo">'+CROWN+'</span><div class="gname"><b>'+esc(st.name||'Crown Bazaar')+'</b><small>'+(u?'Hi, '+esc(u.name):'Welcome')+'</small></div><button type="button" class="gcol" data-act="mmini" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button></div>'+
+    '<div class="gh"><span class="glogo has"><img class="gimg" src="'+esc(st.logo||'logo.png')+'" alt="" onerror="this.parentNode.classList.remove(\'has\');this.outerHTML=window.__zcCrown"></span><div class="gname"><b>'+esc(st.name||'Crown Bazaar')+'</b><small>'+(u?'Hi, '+esc(u.name):'Welcome')+'</small></div><button type="button" class="gcol" data-act="mmini" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button></div>'+
     '<p class="glab">MENU</p>'+
     it('tabhome','home','Home')+
     '<div class="gg" id="ggc"><button type="button" class="gi" data-act="msub" title="Shop by Collection">'+I.col+'<span>Shop by Collection</span>'+CH+'</button><div class="gsub"><div>'+
