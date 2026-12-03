@@ -1325,6 +1325,7 @@ speak();
 <div id="modal"></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <script type="application/json" id="data">{"settings":{"name":"Zayan Crown","tagline":"Quality products, delivered to your door.","whatsapp":"","currency":"Rs","logo":""},"products":[]}</script>
+<script>(function(){try{var B='https://zayanshk19-ops.github.io/zayancrown/';if(/github\.io$/.test(location.hostname))return;document.addEventListener('error',function(e){var t=e.target;if(!t||!t.tagName)return;var g=t.tagName;if(g==='SOURCE'){t=t.parentNode;if(!t||t.tagName!=='VIDEO')return}else if(g!=='IMG'&&g!=='VIDEO')return;var s=t.getAttribute('src')||'',m=/^((images|banners|videos)\/|logo\.png|banner\.jpg)/.test(s);if(!m||t.getAttribute('data-gh'))return;t.setAttribute('data-gh','1');t.setAttribute('src',B+s);if(g!=='IMG'||t.tagName==='VIDEO')try{t.load()}catch(x){}},true)}catch(x){}})();</script>
 <script id="app">
 (function(){
 var HEAD='<title>Zayan Crown</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Mrs+Saint+Delafield&display=swap">';
@@ -3097,11 +3098,11 @@ function remote(){
     return new Promise(function(res){
       var done=false,ac=window.AbortController?new AbortController():null;
       var tm=setTimeout(function(){if(!done){done=true;try{ac&&ac.abort()}catch(e){}res(null)}},45000);
-      fetch('store.json',{cache:'no-cache',signal:ac?ac.signal:undefined}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){if(done)return;done=true;clearTimeout(tm);res(j)});
+      fetch((/github\.io$/.test(location.hostname)?'':'https://zayanshk19-ops.github.io/zayancrown/')+'store.json'+(/github\.io$/.test(location.hostname)?'':'?t='+Math.floor(Date.now()/60000)),{cache:'no-cache',signal:ac?ac.signal:undefined}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){if(done)return;done=true;clearTimeout(tm);res(j)});
     });
   }
   function go(){return once().then(function(j){if(j&&Array.isArray(j.products))return j;if(++tries>=3)return null;return new Promise(function(r){setTimeout(r,1500)}).then(go)})}
-  return go();
+  return go().then(function(j){if(j)return j;if(!/github\.io$/.test(location.hostname))return fetch('store.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(k){if(k&&Array.isArray(k.products))return k;try{var e=document.getElementById('zc-seed');return e?JSON.parse(e.textContent):null}catch(x){return null}});try{var e=document.getElementById('zc-seed');return e?JSON.parse(e.textContent):null}catch(x){return null}});
 }
 var draft=null;if(ownerFlag){try{draft=JSON.parse(localStorage.getItem('zc-draft')||'null')}catch(e){}}
 owner=ownerFlag;renderBar();renderOwner();
