@@ -1322,6 +1322,19 @@ body.hbon #banner{display:none!important}
 #hbn .hnx{position:absolute;right:12px;bottom:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
 @media(min-width:700px){#hbn{height:440px;margin:12px auto;max-width:1100px}#hbn .hh{font-size:54px}#hbn .hi img{max-height:360px}#hbn .hbig{font-size:120px}#hbn .hsub{max-width:340px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){#hbn *{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+.gm .mst{margin:6px 0 2px;position:relative;width:100%;min-width:0;max-width:100%;overflow:hidden;flex:none}
+.gm .mstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gm .mstrip::-webkit-scrollbar{display:none}
+.gm .mp{flex:0 0 118px;scroll-snap-align:start;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);overflow:hidden;cursor:pointer;text-align:left;color:#fff;display:flex;flex-direction:column}
+.gm .mp .mi{aspect-ratio:1;background:rgba(255,255,255,.92);display:grid;place-items:center;overflow:hidden}
+.gm .mp img{width:100%;height:100%;object-fit:contain}
+.gm .mp b{font:600 12px/1.25 var(--body);padding:7px 8px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.gm .mp span{font:800 12.5px var(--body);padding:0 8px 8px;color:#f2c94c}
+.gm .mar{display:flex;justify-content:center;gap:12px}
+.gm .mar button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
+.gm .mar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gm.mini .mst,.gm.mini .mar{display:none}
 </style>
 <link rel="preload" as="image" href="logo.png">
 <script>window.__zcCrown='<svg class="crown" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 37 3 14l13 10L24 7l8 17 13-10-2 23z"/><rect x="5" y="40" width="38" height="5" rx="1.5"/></svg>';</script>
@@ -2549,6 +2562,12 @@ function getUser(){try{var u=JSON.parse(localStorage.getItem('zc-user')||'null')
 (function(){var u=getUser();if(u){cust.name=cust.name||u.name}})();
 function wishItems(){return wish.map(function(id){return prod(id)}).filter(Boolean)}
 var menuMini=false;
+function menuStrip(){
+  var L=(state.products||[]).filter(function(p){return !p.soldOut}).slice(0,14);if(!L.length)return '';
+  var ar=function(d,p){return '<button type="button" data-act="mstrip" data-d="'+d+'" aria-label="'+(d>0?'Next':'Previous')+'"><svg viewBox="0 0 24 24"><path d="'+p+'"/></svg></button>'};
+  return '<p class="glab">OUR PRODUCTS</p><div class="mst"><div class="mstrip" id="mstrip">'+L.map(function(p){var im=imgsOf(p);
+    return '<div class="mp" data-act="open" data-id="'+esc(p.id)+'" role="button" tabindex="0"><div class="mi">'+(im.length?'<img src="'+esc(im[0])+'" alt="" loading="lazy">':CROWN)+'</div><b>'+esc(p.name)+'</b><span>'+money(p.price)+'</span></div>'}).join('')+'</div></div>'+
+    '<div class="mar">'+ar(-1,'M15 6l-6 6 6 6')+ar(1,'M9 6l6 6-6 6')+'</div>'}
 function openMenu(){
   menuMini=false;
   var u=getUser(),n=wishItems().length,gs=catGroups(),st=state.settings||{};
@@ -2569,6 +2588,7 @@ function openMenu(){
     '<div class="gg" id="ggc"><button type="button" class="gi" data-act="msub" title="Shop by Collection">'+I.col+'<span>Shop by Collection</span>'+CH+'</button><div class="gsub"><div>'+
       '<button type="button" class="gs" data-act="collpage"><i></i>All collections</button>'+gs.map(function(g){return '<button type="button" class="gs" data-act="viewcat" data-c="'+esc(g.name)+'"><i></i>'+esc(g.name)+'</button>'}).join('')+'</div></div></div>'+
     it('shop','all','All Products')+
+    menuStrip()+
     it('mywish','heart','My Wish List ('+n+')')+
     it('track','box','Track my order')+
     (u?'':it('signin','user','Sign in / Create account'))+
@@ -3067,6 +3087,7 @@ document.addEventListener('click',function(e){
   else if(a==='zoomclose'){var zz=document.getElementById('zoom');if(zz)zz.remove()}
   else if(a==='smile'){b.classList.remove('wiggle');void b.offsetWidth;b.classList.add('wiggle');toast('Thank you for visiting!')}
   else if(a==='herorm'){editing.heroImg='';$('#pheroP').innerHTML=''}
+  else if(a==='mstrip'){var ms=document.getElementById('mstrip');if(ms)ms.scrollBy({left:(+b.dataset.d)*260,behavior:'smooth'})}
   else if(a==='open')goNav(function(){openDetail(id)});
   else if(a==='buyform'){var bp=prod(id);if(bp&&!bp.soldOut){ensureOpts(id);readOpts(bp);if(!cart[id]){cart[id]=1;saveCart();renderBar();renderFab()}buyOpen=!buyOpen;refreshDbar();if(buyOpen){var bf=document.getElementById('bf');if(bf)setTimeout(function(){bf.scrollIntoView({behavior:'smooth',block:'center'})},60)}}}
   else if(a==='bfcode'){codeOpen=!codeOpen;refreshDbar()}
