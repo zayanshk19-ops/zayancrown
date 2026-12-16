@@ -1335,6 +1335,36 @@ body.hbon #banner{display:none!important}
 .gm .mar button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
 .gm .mar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .gm.mini .mst,.gm.mini .mar{display:none}
+
+@property --t1{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.6)}
+@property --t2{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.5)}
+.bnav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:90px;padding:28px 10px 0;background:none!important;border:0;border-radius:0;box-shadow:none;align-items:flex-end;transition:--t1 .55s,--t2 .55s;pointer-events:none}
+.bnav>*{pointer-events:auto}
+.bnav::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,var(--t1),var(--t2));-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);clip-path:var(--clip,inset(28px 0 0 0 round 22px))}
+.bnav{isolation:isolate}
+.nb{height:62px;align-self:flex-end;padding:0 2px 9px;align-content:end;color:#2a1650;gap:2px}
+.nb .nl{font-weight:700;font-size:11.5px}
+.nb .ni{width:44px;height:28px;background:none!important;transform:none;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.nb svg{stroke:#2a1650;stroke-width:1.9}
+.nb[aria-current=page] .ni{transform:translateY(-24px) scale(1.14)}
+.nb[aria-current=page] svg{stroke:#4b1c9e}
+.nb[aria-current=page] .nl{color:#4b1c9e}
+.nb[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#4b1c9e}
+.nbd{top:-14px;box-shadow:none;background:#4b1c9e}
+@media (min-width:900px){.bnav{left:50%;right:auto;width:min(560px,92vw);transform:translateX(-50%);bottom:8px}}
+html[data-theme=dark] .bnav{background:none!important;color:#f1e3e3}
+html[data-theme=dark] .nb,html[data-theme=dark] .nb .nl{color:#f1e3e3}html[data-theme=dark] .nb svg{stroke:#f1e3e3}
+html[data-theme=dark] .nb[aria-current=page] svg{stroke:#ffd76a}html[data-theme=dark] .nb[aria-current=page] .nl{color:#ffd76a}html[data-theme=dark] .nb[aria-current=page]::after{background:#ffd76a}
+.bnav[data-t=home]{--t1:rgba(217,198,255,.62);--t2:rgba(243,232,255,.55)}
+html[data-theme=dark] .bnav[data-t=home]{--t1:rgba(70,40,120,.6);--t2:rgba(40,24,64,.55)}
+.bnav[data-t=search]{--t1:rgba(200,224,255,.62);--t2:rgba(232,243,255,.55)}
+html[data-theme=dark] .bnav[data-t=search]{--t1:rgba(30,60,110,.6);--t2:rgba(20,34,60,.55)}
+.bnav[data-t=videos]{--t1:rgba(255,208,222,.65);--t2:rgba(255,236,240,.55)}
+html[data-theme=dark] .bnav[data-t=videos]{--t1:rgba(110,36,60,.6);--t2:rgba(60,22,34,.55)}
+.bnav[data-t=account]{--t1:rgba(204,242,222,.65);--t2:rgba(234,250,242,.55)}
+html[data-theme=dark] .bnav[data-t=account]{--t1:rgba(28,90,60,.6);--t2:rgba(18,48,36,.55)}
+.bnav[data-t=cart]{--t1:rgba(255,232,176,.68);--t2:rgba(255,246,222,.55)}
+html[data-theme=dark] .bnav[data-t=cart]{--t1:rgba(110,80,20,.6);--t2:rgba(58,44,14,.55)}
 </style>
 <link rel="preload" as="image" href="logo.png">
 <script>window.__zcCrown='<svg class="crown" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 37 3 14l13 10L24 7l8 17 13-10-2 23z"/><rect x="5" y="40" width="38" height="5" rx="1.5"/></svg>';</script>
@@ -1896,10 +1926,32 @@ var NAVI={
   videos:'<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.5 9.5v5l4.2-2.5z"/>',
   account:'<circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20c.9-3.7 3.8-5.6 7.5-5.6s6.6 1.9 7.5 5.6"/>',
   cart:'<path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'};
+var bnCx=null,bnRaf=0;
+function bnDraw(cx,k){
+  var el=document.getElementById('bnav');if(!el)return;var W=el.clientWidth,Hh=el.clientHeight,T=28,r=22;if(!W)return;
+  var bw=Math.max(14,Math.min(44*(1+.32*Math.sin(Math.PI*k)),cx-r-2,W-r-2-cx)),top=T-21*(1+.14*Math.sin(Math.PI*k));
+  var d='M'+r+','+T+' H'+(cx-bw)+' C'+(cx-bw*.45)+','+T+' '+(cx-bw*.55)+','+top+' '+cx+','+top+' C'+(cx+bw*.55)+','+top+' '+(cx+bw*.45)+','+T+' '+(cx+bw)+','+T+
+    ' H'+(W-r)+' A'+r+' '+r+' 0 0 1 '+W+','+(T+r)+' V'+(Hh-r)+' A'+r+' '+r+' 0 0 1 '+(W-r)+','+Hh+' H'+r+' A'+r+' '+r+' 0 0 1 0,'+(Hh-r)+' V'+(T+r)+' A'+r+' '+r+' 0 0 1 '+r+','+T+' Z';
+  el.style.setProperty('--clip','path("'+d+'")');
+}
+function bnPlace(animate){
+  var el=document.getElementById('bnav');if(!el)return;
+  var a=el.querySelector('[aria-current=page]');if(!a){return}
+  var er=el.getBoundingClientRect(),ar=a.getBoundingClientRect(),cx=ar.left-er.left+ar.width/2;
+  cancelAnimationFrame(bnRaf);
+  if(bnCx===null||!animate||matchMedia('(prefers-reduced-motion:reduce)').matches){bnCx=cx;bnDraw(cx,0);return}
+  var from=bnCx,t0=performance.now(),dur=520;
+  (function step(now){var p=Math.min(1,(now-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;bnCx=from+(cx-from)*e;bnDraw(bnCx,p);if(p<1)bnRaf=requestAnimationFrame(step)})(t0);
+}
+window.addEventListener('resize',function(){bnCx=null;bnPlace(false)});
 function renderNav(){
   var el=document.getElementById('bnav');if(!el)return;
   var n=count(),items=[['home','Home','navhome'],['search','Search','navsearch'],['videos','Videos','navvideos'],['account','Account','navacct'],['cart','Cart','navcart']];
+  var sig=n+'|'+items.length;
+  if(el._sig===sig){[].forEach.call(el.querySelectorAll('.nb'),function(b,i){if(items[i][0]===navTab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});el.setAttribute('data-t',navTab);bnPlace(true);return}
+  el._sig=sig;
   el.innerHTML=items.map(function(x){return '<button type="button" class="nb" data-act="'+x[2]+'"'+(navTab===x[0]?' aria-current="page"':'')+'><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true">'+NAVI[x[0]]+'</svg></span><span class="nl">'+x[1]+'</span>'+(x[0]==='cart'&&n?'<i class="nbd">'+n+'</i>':'')+'</button>'}).join('');
+  el.setAttribute('data-t',navTab);requestAnimationFrame(function(){bnPlace(false)});
 }
 function setTab(t){if(navTab!==t){navTab=t;renderNav()}}
 window.addEventListener('scroll',function(){
