@@ -1460,6 +1460,16 @@ body:has(.ovl.sgpg) #bnav,body:has(.ovl.sgpg) #wafloat,body:has(.ovl.sgpg) #fab{
 .sg.done .sgcard{animation:sgbye .6s ease .5s forwards}
 @keyframes sgbye{to{opacity:0;transform:translateY(24px) scale(.96);filter:blur(6px)}}
 @media (prefers-reduced-motion:reduce){.sgpg *,.sgpg .panel{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.sgcone{transform:scaleY(1)!important}.sgbulb{opacity:1!important}}
+
+.sgpw{position:relative;display:block}.sgpw input{padding-right:54px}
+.sgeyeb{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:none;border:0;color:rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.sgeyeb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sgeyeb.on{color:#ffd76a}
+.sgor{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:rgba(255,255,255,.55);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase}
+.sgor::before,.sgor::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.18)}
+.sggbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:99px;padding:14px;background:#fff;color:#1f1f1f;border:0;font:700 15px var(--body);cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .15s}
+.sggbtn:active{transform:scale(.98)}.sggbtn svg{width:22px;height:22px;flex:none}
+.sgbtn[disabled]{opacity:.7}
 </style>
 <link rel="preload" as="image" href="logo.png">
 <script>window.__zcCrown='<svg class="crown" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 37 3 14l13 10L24 7l8 17 13-10-2 23z"/><rect x="5" y="40" width="38" height="5" rx="1.5"/></svg>';</script>
@@ -1533,7 +1543,7 @@ if(curLang()==='ur'){
 function rvIds(){try{return JSON.parse(localStorage.getItem('zc-rv')||'[]')||[]}catch(e){return[]}}
 function rvPush(id){try{var l=rvIds().filter(function(x){return x!==id});l.unshift(id);localStorage.setItem('zc-rv',JSON.stringify(l.slice(0,12)))}catch(e){}}
 var sortMode='feat',maxPrice=0,stockOnly=false;
-function norm(){state.settings=Object.assign({name:'Zayan Crown',welcome:'Welcome to Crown Zayan',tagline:'',whatsapp:'03156402248',orderKey:'',gaId:'',bannerSecs:2,promoCode:'',promoPct:20,promoMins:5,codes:'',annText:'',faq:'',cityDays:'',saleStart:'',saleOn:false,salePct:0,saleCat:'',saleEnd:'',deliveryNote:'Delivery in 3 to 5 working days all over Pakistan',festival:'',festText:'',welcomeSay:'Welcome to Crown Bazaar',offerText:'Special offer upto 44% discount',freeShipMin:0,msgConfirm:'Assalam o Alaikum {name}, aap ka order {order} confirm ho gaya hai. Total: {total}. Shukriya! - {shop}',msgShip:'{name}, aap ka order {order} dispatch ho gaya hai. Inshallah 3 se 5 din mein pohanch jayega. - {shop}',msgDone:'{name}, aap ka order {order} deliver ho gaya hai. Hamein apna review dein, shukriya! - {shop}',promoOn:true,shipPerKg:300,address:'Pakistan, Punjab, Gujranwala, Bhutta Centre, Gala Bakr Mandi',reviews:[],reviewNote:'',payJc:'03137400200',payJcT:'',payEp:'03126402248',payEpT:'',payBkN:'',payBk:'03137400200',payBkT:'',fb:'',ig:'',tt:'',yt:'',currency:'Rs',logo:''},state.settings||{});if(!state.settings.whatsapp)state.settings.whatsapp='03156402248';if(!Array.isArray(state.orders))state.orders=[];try{saleApply()}catch(e){}(state.products||[]).forEach(function(p){if(p.stock!==''&&p.stock!=null&&!isNaN(+p.stock)&&+p.stock<=0)p.soldOut=true});if(typeof state.settings.codes!=='string')state.settings.codes='';if(!state.settings.welcome||state.settings.welcome==='Welcome to my website')state.settings.welcome='Welcome to Crown Zayan';state.products=state.products||[]}
+function norm(){state.settings=Object.assign({name:'Zayan Crown',welcome:'Welcome to Crown Zayan',tagline:'',whatsapp:'03156402248',orderKey:'',gaId:'',fbCfg:'',bannerSecs:2,promoCode:'',promoPct:20,promoMins:5,codes:'',annText:'',faq:'',cityDays:'',saleStart:'',saleOn:false,salePct:0,saleCat:'',saleEnd:'',deliveryNote:'Delivery in 3 to 5 working days all over Pakistan',festival:'',festText:'',welcomeSay:'Welcome to Crown Bazaar',offerText:'Special offer upto 44% discount',freeShipMin:0,msgConfirm:'Assalam o Alaikum {name}, aap ka order {order} confirm ho gaya hai. Total: {total}. Shukriya! - {shop}',msgShip:'{name}, aap ka order {order} dispatch ho gaya hai. Inshallah 3 se 5 din mein pohanch jayega. - {shop}',msgDone:'{name}, aap ka order {order} deliver ho gaya hai. Hamein apna review dein, shukriya! - {shop}',promoOn:true,shipPerKg:300,address:'Pakistan, Punjab, Gujranwala, Bhutta Centre, Gala Bakr Mandi',reviews:[],reviewNote:'',payJc:'03137400200',payJcT:'',payEp:'03126402248',payEpT:'',payBkN:'',payBk:'03137400200',payBkT:'',fb:'',ig:'',tt:'',yt:'',currency:'Rs',logo:''},state.settings||{});if(!state.settings.whatsapp)state.settings.whatsapp='03156402248';if(!Array.isArray(state.orders))state.orders=[];try{saleApply()}catch(e){}(state.products||[]).forEach(function(p){if(p.stock!==''&&p.stock!=null&&!isNaN(+p.stock)&&+p.stock<=0)p.soldOut=true});if(typeof state.settings.codes!=='string')state.settings.codes='';if(!state.settings.welcome||state.settings.welcome==='Welcome to my website')state.settings.welcome='Welcome to Crown Zayan';state.products=state.products||[]}
 norm();
 var loadSlow=false;setTimeout(function(){loadSlow=true;if(loading)try{renderGrid()}catch(e){}},5000);
 var loading=true,owner=false,dirty=0,cat='All',q='',editing=null,cust={name:'',phone:'',addr:'',email:''},cart={};
@@ -2817,23 +2827,61 @@ async function hashPw(pw,saltHex){
   return toHex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:120000,hash:'SHA-256'},key,256));
 }
 function accts(){try{return JSON.parse(localStorage.getItem('zc-accts')||'{}')||{}}catch(e){return {}}}
+var SGEYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',SGEYEX='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
+function sgErr(t){var er=document.getElementById('jerr');if(er){er.textContent=t;er.hidden=false;try{er.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}var fc=document.getElementById('sgface');if(fc){fc.classList.remove('sad','happy');void fc.offsetWidth;fc.classList.add('sad')}}
+function sgFinish(nm,em,method,extra){
+  try{localStorage.setItem('zc-user',JSON.stringify(Object.assign({name:nm,email:em},extra||{})))}catch(e){}
+  cust.name=nm;track('login',{method:method});
+  var fcx=document.getElementById('sgface'),sgx=document.getElementById('sg');
+  if(fcx&&sgx){fcx.classList.remove('shy','sad');fcx.classList.add('happy');sgx.classList.add('done');setTimeout(function(){closeModal();toast('Welcome, '+nm+'!')},1250);return}
+  closeModal();toast('Welcome, '+nm+'!');
+}
+var fbLoading=false;
+function fbCfg(){var t=(state.settings.fbCfg||''),o={};t.replace(/(\w+)\s*:\s*["']([^"']+)["']/g,function(_,k,v){o[k]=v;return _});return(o.apiKey&&o.authDomain&&o.projectId)?o:null}
+function fbReady(){return !!(window.firebase&&firebase.auth)}
+function fbLoad(cb){
+  if(fbReady()){cb&&cb();return}
+  if(fbLoading)return;fbLoading=true;
+  function add(u,next){var sc=document.createElement('script');sc.src=u;sc.async=false;sc.onload=next;sc.onerror=function(){fbLoading=false};document.head.appendChild(sc)}
+  add('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',function(){add('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',function(){fbLoading=false;cb&&cb()})});
+}
+function googleSignin(){
+  var cfg=fbCfg();
+  if(!cfg){sgErr('Google sign-in is not set up on this store yet. Please use your email for now.');return}
+  if(!fbReady()){fbLoad();sgErr('Loading Google... please tap the button again in a moment.');return}
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(cfg);
+    var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+    firebase.auth().signInWithPopup(pr).then(function(r){
+      var u=r.user||{};if(!u.email){sgErr('Could not read your Google account. Please try again.');return}
+      sgFinish(u.displayName||u.email.split('@')[0],u.email.toLowerCase(),'google',{google:true,pic:u.photoURL||''});
+    }).catch(function(er){
+      var c=(er&&er.code)||'';
+      sgErr(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'Google sign-in was cancelled.':c==='auth/unauthorized-domain'?'This website is not added to Firebase authorized domains yet.':c==='auth/popup-blocked'?'Please allow pop-ups for this site and try again.':'Google sign-in failed. Please try again.');
+    });
+  }catch(e){sgErr('Google sign-in could not start.')}
+}
 function sgForm(up){
+  var hasG=!!((state.settings.googleId||'').trim());
   var d=up?0:0;
   function r(n){return ' class="sgrow" style="animation-delay:'+(2.35+n*.16).toFixed(2)+'s"'}
   return '<h3>'+(up?'Create <em>account</em>':'Welcome <em>back.</em>')+'</h3><p class="sgsub">'+(up?'Join us in a few seconds':'Sign in to continue your shopping')+'</p>'+
     (up?'<label for="jn"'+r(0)+'>Your name<input id="jn" autocomplete="name" placeholder="Ali Khan"></label>':'')+
     '<label for="je"'+r(up?1:0)+'>Email<input id="je" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@email.com"></label>'+
-    '<label for="jw"'+r(up?2:1)+'>Password'+(up?' (6+ characters)':'')+'<input id="jw" type="password" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;"></label>'+
+    '<label for="jw"'+r(up?2:1)+'>Password'+(up?' (6+ characters)':'')+'<span class="sgpw"><input id="jw" type="password" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;"><button type="button" class="sgeyeb" data-pw aria-label="Show password">'+SGEYE+'</button></span></label>'+
     '<p class="err" id="jerr" hidden></p>'+
     '<button class="sgbtn" type="submit">'+(up?'Create account':'Sign in')+' &rarr;</button>'+
-    '<button type="button" class="sglink sgrow" style="animation-delay:3.2s" data-act="'+(up?'signin':'signup')+'">'+(up?'I already have an account':'New here? Create an account')+'</button>'+
-    '<p class="sghint sgrow" style="animation-delay:3.35s">Your account is saved on this phone only. Nobody else, including the store owner, can see your email or password.</p>';
+    (hasG?'<div class="sgor sgrow" style="animation-delay:3.2s"><span>or continue with</span></div>'+
+    '<button type="button" class="sggbtn sgrow" style="animation-delay:3.3s" data-gl><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.500 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.600 5.900c4.400-4.100 7-10.100 7-17.600z"/><path fill="#FBBC05" d="M10.500 28.700A14.500 14.500 0 0 1 9.500 24c0-1.600.3-3.200.9-4.700l-7.900-6.100A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button>':'')+
+    '<button type="button" class="sglink sgrow" style="animation-delay:3.45s" data-act="'+(up?'signin':'signup')+'">'+(up?'I already have an account':'New here? Create an account')+'</button>'+
+    '<p class="sghint sgrow" style="animation-delay:3.6s">Your account is saved on this phone only. Nobody else, including the store owner, can see your email or password.</p>';
 }
 function openSignin(mode){
   var up=mode==='up',sg=document.getElementById('sg');
   if(sg){var jf=document.getElementById('jf');jf.dataset.mode=up?'up':'in';jf.innerHTML=sgForm(up);sg.classList.add('sgsw');
     var fc=document.getElementById('sgface');if(fc)fc.classList.remove('shy','sad','happy');return}
   var sp='';for(var k=0;k<14;k++){var an=k/14*6.283,dd=70+(k%3)*26;sp+='<i class="spk" style="--x:'+Math.round(Math.cos(an)*dd)+'px;--y:'+Math.round(Math.sin(an)*dd)+'px"></i>'}
+  if(fbCfg())fbLoad();
   modal('<div class="sg" id="sg"><button type="button" class="sgx" data-act="close" aria-label="Close">&larr;</button>'+
     '<div class="sgtop"><i class="sgcord"></i><i class="sgshade"></i><i class="sgbulb"></i><i class="sgcone"></i>'+
     '<div class="sgfw"><div class="sgface" id="sgface"><div class="sgeyes" id="sgeyes"><i class="sgeye"></i><i class="sgeye"></i></div><u class="sgcheek l"></u><u class="sgcheek r"></u><s class="sgmouth"></s>'+sp+'</div></div></div>'+
@@ -2842,14 +2890,22 @@ function openSignin(mode){
 (function(){
   function face(){return document.getElementById('sgface')}
   document.addEventListener('focusin',function(e){var fc=face();if(!fc)return;
-    if(e.target.id==='jw'){fc.classList.add('shy')}else{fc.classList.remove('shy');if(e.target.id==='je'||e.target.id==='jn'){var ey=document.getElementById('sgeyes');if(ey)ey.style.transform='translateY(4px)'}}});
+    if(e.target.id==='jw'&&e.target.type==='password'){fc.classList.add('shy')}else{fc.classList.remove('shy');if(e.target.id==='je'||e.target.id==='jn'){var ey=document.getElementById('sgeyes');if(ey)ey.style.transform='translateY(4px)'}}});
+  document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('.sgbtn,.sgeyeb,.sggbtn'))e.preventDefault()});
+  document.addEventListener('click',function(e){
+    var pb=e.target.closest&&e.target.closest('[data-pw]');
+    if(pb){var w=document.getElementById('jw');if(!w)return;var show=w.type==='password';w.type=show?'text':'password';pb.innerHTML=show?SGEYEX:SGEYE;pb.classList.toggle('on',show);pb.setAttribute('aria-label',show?'Hide password':'Show password');
+      var fc=face();if(fc){if(show)fc.classList.remove('shy');else if(document.activeElement===w)fc.classList.add('shy')}return}
+    if(e.target.closest&&e.target.closest('[data-gl]'))googleSignin();
+  });
   document.addEventListener('focusout',function(e){var fc=face();if(fc&&e.target.id==='jw')fc.classList.remove('shy')});
   document.addEventListener('input',function(e){if(e.target.id!=='je'&&e.target.id!=='jn')return;var ey=document.getElementById('sgeyes');if(!ey)return;
     var k=Math.min(1,e.target.value.length/22);ey.style.transform='translate('+Math.round((k-.5)*14)+'px,4px)'});
 })();
 async function saveJoin(){
   var f=document.getElementById('jf'),up=f.dataset.mode==='up',em=$('#je').value.trim().toLowerCase(),pw=$('#jw').value,nm=up?$('#jn').value.trim():'',er=$('#jerr');
-  function bad(t){er.textContent=t;er.hidden=false;var fc=document.getElementById('sgface');if(fc){fc.classList.remove('sad','happy');void fc.offsetWidth;fc.classList.add('sad')}}
+  var bt=document.querySelector('.sgbtn');if(bt){bt.dataset.t=bt.dataset.t||bt.innerHTML;bt.disabled=true;bt.textContent='Please wait...'}
+  function bad(t){if(bt){bt.disabled=false;bt.innerHTML=bt.dataset.t}sgErr(t)}
   if(!window.crypto||!crypto.subtle){bad('Sign in does not work in this browser. Please open the store in Chrome.');return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){bad('Please enter a correct email.');return}
   var A=accts();
@@ -2868,11 +2924,7 @@ async function saveJoin(){
       nm=a.name;
     }
   }catch(e){bad('Something went wrong. Please try again.');return}
-  try{localStorage.setItem('zc-user',JSON.stringify({name:nm,email:em}))}catch(e){}
-  cust.name=nm;track('login',{method:'email'});
-  var fcx=document.getElementById('sgface'),sgx=document.getElementById('sg');
-  if(fcx&&sgx){fcx.classList.remove('shy','sad');fcx.classList.add('happy');sgx.classList.add('done');setTimeout(function(){closeModal();toast('Welcome, '+nm+'!')},1250);return}
-  closeModal();toast('Welcome, '+nm+'!');
+  sgFinish(nm,em,'email');
 }
 function kwCount(){
   var n=document.getElementById('kwn');if(!n)return;
@@ -2997,6 +3049,7 @@ function openSettings(){
   '<p class="hint">Customers send their cart to this WhatsApp number. Use your own number, for example 0300 1234567.</p>'+
   '<label for="sok">Order alert key (optional)<input id="sok" value="'+esc(s.orderKey||'')+'" placeholder="paste key from web3forms.com" autocomplete="off"></label>'+
   '<p class="hint">With this key, every order is also emailed to you the moment a customer taps the order button. Get a free key at web3forms.com by entering your email.</p>'+
+  '<label for="sgid">Google login (Firebase config - free). Paste the whole firebaseConfig from Firebase here<textarea id="sgid" rows="5" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;...firebaseapp.com&quot;,&#10;  projectId: &quot;...&quot;,&#10;  ...&#10;};" autocomplete="off" spellcheck="false">'+esc(s.fbCfg||'')+'</textarea></label>'+
   '<label for="sga">Google Analytics ID (optional)<input id="sga" value="'+esc(s.gaId||'')+'" placeholder="G-XXXXXXXXXX" autocomplete="off"></label>'+
   '<p class="hint">Shows you how many people visit, view products and tap order. Only you can see it, in your Google Analytics account.</p>'+
   '<h3 style="font-size:17px;margin-top:6px">Discount offer</h3>'+
@@ -3047,7 +3100,7 @@ function saveSettings(){
   var s=state.settings;
   s.name=$('#sname').value.trim()||'Zayan Crown';s.tagline=$('#stag').value.trim();s.welcome=$('#swl').value.trim()||'Welcome to my website';s.welcomeSay=($('#swsay')||{value:''}).value.trim();
   s.annText=(($('#sann')||{value:''}).value||'').trim();s.deliveryNote=(($('#sdlv')||{value:''}).value||'').trim();s.festival=($('#sfest')||{value:''}).value;s.msgConfirm=(($('#smc')||{value:''}).value||'').trim();s.msgShip=(($('#sms')||{value:''}).value||'').trim();s.msgDone=(($('#smd')||{value:''}).value||'').trim();s.festText=(($('#sfestt')||{value:''}).value||'').trim();s.saleOn=!!($('#ssaleon')||{}).checked;s.salePct=Math.min(90,Math.max(0,parseInt(($('#ssalep')||{value:''}).value,10)||0));s.saleCat=(($('#ssalec')||{value:''}).value||'').trim();s.saleEnd=(($('#ssalee')||{value:''}).value||'');s.saleStart=(($('#ssales')||{value:''}).value||'');s.faq=(($('#sfaq')||{value:''}).value||'').trim();s.cityDays=(($('#scity')||{value:''}).value||'').trim();state.orders=(editing.orders||[]).slice(0,300);
-  s.currency=$('#scur').value.trim()||'Rs';s.whatsapp=$('#swa').value.trim();s.orderKey=$('#sok').value.trim();s.gaId=gv;s.promoCode=$('#spc').value.trim().replace(/\s+/g,'').toUpperCase();s.promoOn=$('#spo').checked;s.offerText=($('#sot')||{value:''}).value.trim();s.promoMins=Math.min(Math.max(parseInt($('#spm').value,10)||5,1),120);offSig='';s.payJc=$('#sjc').value.trim();s.payJcT=$('#sjct').value.trim();s.payEp=$('#sep').value.trim();s.payEpT=$('#sept').value.trim();s.payBkN=$('#sbn').value.trim();s.payBk=$('#sbk').value.trim();s.payBkT=$('#sbkt').value.trim();promoUsed=false;s.fb=cleanUrl($('#sfb').value);s.ig=cleanUrl($('#sig').value);s.tt=cleanUrl($('#stt').value);s.yt=cleanUrl($('#syt').value);if((editing.logo||'')!==(s.logo||'')){try{localStorage.setItem('zc-logo-pending','1')}catch(x){}}s.logo=editing.logo||'';s.banners=(editing.banners||[]).slice(0,8);s.reviews=(editing.reviews||[]).slice(0,30);s.reviewNote=$('#rvnote').value.trim();s.address=$('#sadr').value.trim();s.videos=(editing.videos||[]).slice();vSig='';s.bannerSecs=Math.min(Math.max(parseInt($('#bnsec').value,10)||2,1),15);bnSig='';
+  s.currency=$('#scur').value.trim()||'Rs';s.whatsapp=$('#swa').value.trim();s.orderKey=$('#sok').value.trim();s.gaId=gv;s.fbCfg=($('#sgid')||{value:''}).value.trim();s.promoCode=$('#spc').value.trim().replace(/\s+/g,'').toUpperCase();s.promoOn=$('#spo').checked;s.offerText=($('#sot')||{value:''}).value.trim();s.promoMins=Math.min(Math.max(parseInt($('#spm').value,10)||5,1),120);offSig='';s.payJc=$('#sjc').value.trim();s.payJcT=$('#sjct').value.trim();s.payEp=$('#sep').value.trim();s.payEpT=$('#sept').value.trim();s.payBkN=$('#sbn').value.trim();s.payBk=$('#sbk').value.trim();s.payBkT=$('#sbkt').value.trim();promoUsed=false;s.fb=cleanUrl($('#sfb').value);s.ig=cleanUrl($('#sig').value);s.tt=cleanUrl($('#stt').value);s.yt=cleanUrl($('#syt').value);if((editing.logo||'')!==(s.logo||'')){try{localStorage.setItem('zc-logo-pending','1')}catch(x){}}s.logo=editing.logo||'';s.banners=(editing.banners||[]).slice(0,8);s.reviews=(editing.reviews||[]).slice(0,30);s.reviewNote=$('#rvnote').value.trim();s.address=$('#sadr').value.trim();s.videos=(editing.videos||[]).slice();vSig='';s.bannerSecs=Math.min(Math.max(parseInt($('#bnsec').value,10)||2,1),15);bnSig='';
   dirty++;persist();closeModal();renderAll();toast('Saved on this phone. Tap Publish to show it to customers.');
 }
 
