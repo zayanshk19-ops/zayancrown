@@ -1470,10 +1470,29 @@ body:has(.ovl.sgpg) #bnav,body:has(.ovl.sgpg) #wafloat,body:has(.ovl.sgpg) #fab{
 .sggbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:99px;padding:14px;background:#fff;color:#1f1f1f;border:0;font:700 15px var(--body);cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .15s}
 .sggbtn:active{transform:scale(.98)}.sggbtn svg{width:22px;height:22px;flex:none}
 .sgbtn[disabled]{opacity:.7}
+
+/* ===== animated splash: logo + name fly up to the header, waves sweep away ===== */
+.wl.wx{background:none!important;display:block;padding:0;overflow:hidden;isolation:isolate;cursor:pointer}
+.wl.wx::before,.wl.wx::after{display:none!important}
+.wxw{position:absolute;left:0;right:0;top:0;height:118%;z-index:1;will-change:transform;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.wxw svg{width:100%;height:100%;display:block}
+.wx.go .wxw1{transform:translateY(-124%)}
+.wx.go .wxw2{transform:translateY(-124%);transition-delay:.13s}
+.wx.go .wxw3{transform:translateY(-124%);transition-delay:.26s}
+.wxg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.wxlw,.wxnw{display:block;will-change:transform}
+.wxl{display:block;animation:wxp .95s cubic-bezier(.2,1.3,.4,1) .2s both;filter:drop-shadow(0 0 18px rgba(255,215,106,.55))}
+.wxl .logo,.wxl .crown{width:66px;height:66px;display:block;border-radius:16px}
+@keyframes wxp{from{opacity:0;transform:scale(.15) rotate(-150deg)}to{opacity:1;transform:none}}
+.wxnw{overflow:hidden;max-width:0;animation:wxm 1.1s cubic-bezier(.3,.8,.3,1) .85s forwards}
+@keyframes wxm{to{max-width:92vw}}
+.wxn{display:block;font:800 min(28px,7.2vw)/1.1 Georgia,'Times New Roman',serif;letter-spacing:.12em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.wxn .c{display:inline-block;opacity:0;transform:translateY(22px);animation:wxc .55s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(1s + var(--i)*.06s)}
+@keyframes wxc{to{opacity:1;transform:none}}
 </style>
 <link rel="preload" as="image" href="logo.png">
 <script>window.__zcCrown='<svg class="crown" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 37 3 14l13 10L24 7l8 17 13-10-2 23z"/><rect x="5" y="40" width="38" height="5" rx="1.5"/></svg>';</script>
-<div class="wl" id="welcome"><div class="wlbox" role="dialog" aria-modal="true" aria-label="Welcome"><div id="wlogo"><img class="logo" id="wli" src="logo.png" alt="" style="visibility:hidden" onload="this.style.visibility='visible'" onerror="this.outerHTML=window.__zcCrown"></div><h2 id="wtext">Welcome to Crown Zayan</h2><p id="wtag" hidden></p><button class="btn" type="button" data-act="welcome" id="wbtn">Start shopping</button></div></div>
+<div class="wl wx" id="welcome" data-act="welcome"><div class="wxw wxw3"><svg viewBox="0 0 400 118" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0H400V104C340,118 290,90 220,104C150,118 90,92 0,106Z" fill="#160737"/></svg></div><div class="wxw wxw2"><svg viewBox="0 0 400 118" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0H400V104C340,118 290,90 220,104C150,118 90,92 0,106Z" fill="#3a1280" stroke="#e8c25a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div><div class="wxw wxw1"><svg viewBox="0 0 400 118" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wxg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3be0"/><stop offset=".55" stop-color="#4b1c9e"/><stop offset="1" stop-color="#25094f"/></linearGradient></defs><path d="M0,0H400V104C340,118 290,90 220,104C150,118 90,92 0,106Z" fill="url(#wxg1)"/></svg></div><div class="wxg"><span class="wxlw" id="wxlw"><span class="wxl" id="wlogo"><img class="logo" id="wli" src="logo.png" alt="" style="visibility:hidden" onload="this.style.visibility='visible'" onerror="this.outerHTML=window.__zcCrown"></span></span><span class="wxnw" id="wxnw"><span class="wxn" id="wtext" role="heading" aria-level="1">CROWN BAZAAR</span></span></div></div>
 <script>(function(){var w=document.getElementById('welcome');try{
 var seen=sessionStorage.getItem('zc-welcome')==='1';
 if(localStorage.getItem('zc-owner')==='1'||location.hash==='#admin'||seen){w.remove();return}
@@ -1485,10 +1504,27 @@ function pickVoice(ss){try{var best=null,bs=-1;(ss.getVoices()||[]).forEach(func
 function speak(){if(spoke||!say)return;try{var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return;spoke=1;var u=new SpeechSynthesisUtterance(say);var v=pickVoice(ss);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=.88;u.pitch=1;u.volume=1;u.onerror=function(){spoke=0};ss.cancel();ss.speak(u)}catch(e){spoke=0}}
 try{if(window.speechSynthesis&&speechSynthesis.getVoices)speechSynthesis.getVoices()}catch(e){}
 try{var b=JSON.parse(localStorage.getItem('zc-brand')||'null');if(b){if(typeof b.say==='string')say=b.say;
-if(b.welcome)document.getElementById('wtext').textContent=b.welcome;
-if(b.tagline){var t=document.getElementById('wtag');t.textContent=b.tagline;t.hidden=false}
 var im=document.getElementById('wli');if(b.logo){if(im){im.src=b.logo;im.style.visibility='visible'}}else{var l=document.getElementById('wlogo');if(l)l.innerHTML=window.__zcCrown}}}catch(e){}
-setTimeout(function(){var x=document.getElementById('welcome');if(x){x.remove();document.body.style.overflow=''}},5500);
+(function(){
+  var w=document.getElementById('welcome');if(!w)return;
+  window.wxName=function(t){var el=document.getElementById('wtext');if(!el)return;el.dataset.n=t;el.setAttribute('aria-label',t);el.innerHTML=t.split('').map(function(c,i){return '<span class="c" style="--i:'+i+'">'+(c===' '?'&nbsp;':c.replace(/[<>&"']/g,''))+'</span>'}).join('')};
+  var nm='CROWN BAZAAR';try{var b=JSON.parse(localStorage.getItem('zc-brand')||'null');if(b&&b.name)nm=String(b.name).toUpperCase()}catch(e){}
+  wxName(nm);
+  var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  function done(){var x=document.getElementById('welcome');if(x){x.remove();document.body.style.overflow=''}}
+  if(reduce){setTimeout(done,700);return}
+  setTimeout(function(){
+    var x=document.getElementById('welcome');if(!x)return;
+    var lw=document.getElementById('wxlw'),nw=document.getElementById('wxnw'),r1=lw.getBoundingClientRect(),
+        tg=document.querySelector('#bar .brandc .logo,#bar .brandc .crown'),r2=tg&&tg.getBoundingClientRect().width?tg.getBoundingClientRect():{left:innerWidth/2-22,top:24,width:44,height:44};
+    var dx=(r2.left+r2.width/2)-(r1.left+r1.width/2),dy=(r2.top+r2.height/2)-(r1.top+r1.height/2),sc=r2.width/r1.width;
+    lw.style.transition='transform 1s cubic-bezier(.7,0,.2,1),opacity .25s ease .85s';lw.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';
+    nw.style.transition='transform 1s cubic-bezier(.7,0,.2,1),opacity .7s ease .15s';nw.style.transform='translateY('+dy+'px) scale(.5)';nw.style.opacity='0';
+    x.classList.add('go');setTimeout(function(){lw.style.opacity='0'},60);
+    setTimeout(done,1550);
+  },2600);
+  setTimeout(done,6500);
+})();
 speak();
 ['pointerdown','touchstart','keydown','click'].forEach(function(n){document.addEventListener(n,function f(){speak();if(spoke)document.removeEventListener(n,f,true)},true)});
 })();</script>
@@ -3408,11 +3444,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.mat
 var ownerFlag=false;try{ownerFlag=localStorage.getItem('zc-owner')==='1'}catch(e){}
 if(location.hash==='#admin'){try{localStorage.setItem('zc-owner','1')}catch(e){}ownerFlag=true}
 function updateWelcome(){
-  try{localStorage.setItem('zc-brand',JSON.stringify({logo:state.settings.logo||'',welcome:state.settings.welcome,tagline:state.settings.tagline||'',say:state.settings.welcomeSay==null?'Welcome to Crown Bazaar':state.settings.welcomeSay}))}catch(e){}
+  try{localStorage.setItem('zc-brand',JSON.stringify({logo:state.settings.logo||'',name:state.settings.name||'',welcome:state.settings.welcome,tagline:state.settings.tagline||'',say:state.settings.welcomeSay==null?'Welcome to Crown Bazaar':state.settings.welcomeSay}))}catch(e){}
   var w=document.getElementById('welcome');if(!w)return;
-  document.getElementById('wlogo').innerHTML=logoHtml();
-  document.getElementById('wtext').textContent=state.settings.welcome;
-  var t=document.getElementById('wtag');t.textContent=state.settings.tagline||'';t.hidden=!state.settings.tagline;
+  var l=document.getElementById('wlogo'),cur=l&&l.querySelector('img'),want=state.settings.logo||'';
+  if(l&&want&&(!cur||cur.getAttribute('src')!==want))l.innerHTML=logoHtml();
+  var t=document.getElementById('wtext'),nm=String(state.settings.name||'Crown Bazaar').toUpperCase();
+  if(t&&t.dataset.n!==nm&&window.wxName)wxName(nm);
 }
 function remote(){
   var tries=0;
