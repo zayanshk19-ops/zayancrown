@@ -1479,14 +1479,13 @@ body:has(.ovl.sgpg) #bnav,body:has(.ovl.sgpg) #wafloat,body:has(.ovl.sgpg) #fab{
 .wx.go .wxw1{transform:translateY(-124%)}
 .wx.go .wxw2{transform:translateY(-124%);transition-delay:.13s}
 .wx.go .wxw3{transform:translateY(-124%);transition-delay:.26s}
-.wxg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;gap:min(14px,3vw);white-space:nowrap}
+.wxg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:14px;width:96vw;white-space:nowrap}
 .wxlw,.wxnw{display:block;will-change:transform}
 .wxl{display:block;animation:wxp .95s cubic-bezier(.2,1.3,.4,1) .2s both;filter:drop-shadow(0 0 18px rgba(255,215,106,.55))}
-.wxl .logo,.wxl .crown{width:min(66px,15vw);height:min(66px,15vw);display:block;border-radius:16px}
+.wxl .logo,.wxl .crown{width:84px;height:84px;display:block;border-radius:16px}
 @keyframes wxp{from{opacity:0;transform:scale(.15) rotate(-150deg)}to{opacity:1;transform:none}}
-.wxnw{overflow:hidden;max-width:0;animation:wxm 1.1s cubic-bezier(.3,.8,.3,1) .85s forwards}
-@keyframes wxm{to{max-width:100vw}}
-.wxn{display:block;font:800 min(26px,5.3vw)/1.1 Georgia,'Times New Roman',serif;letter-spacing:.12em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.wxnw{padding:4px 0 8px}
+.wxn{display:block;text-align:center;font:800 clamp(20px,6.4vw,30px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:.1em;padding-left:.1em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .wxn .c{display:inline-block;opacity:0;transform:translateY(22px);animation:wxc .55s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(1s + var(--i)*.06s)}
 @keyframes wxc{to{opacity:1;transform:none}}
 
@@ -1532,6 +1531,7 @@ body:has(.ovl.sgpg) #bnav,body:has(.ovl.sgpg) #wafloat,body:has(.ovl.sgpg) #fab{
  #hbn .hdots{left:50%;transform:translateX(-50%);bottom:12px}
 }
 @media(min-width:1100px){#hbn{height:min(88vh,780px)}#hbn .hh{font-size:64px}#hbn .hscene{width:min(40vw,560px)}}
+@media(min-width:760px){.wxg{flex-direction:row;gap:26px;width:auto}.wxl .logo,.wxl .crown{width:104px;height:104px}.wxn{font-size:58px;letter-spacing:.14em}}
 </style>
 <link rel="preload" as="image" href="logo.png">
 <script>window.__zcCrown='<svg class="crown" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 37 3 14l13 10L24 7l8 17 13-10-2 23z"/><rect x="5" y="40" width="38" height="5" rx="1.5"/></svg>';</script>
